@@ -42,7 +42,17 @@ load_dotenv(BASE_DIR / ".env", override=True)
 
 
 def get_env_value(name):
+    # 1. Try Streamlit Cloud Secrets
+    try:
+        value = st.secrets.get(name, "")
+        if value:
+            return str(value).strip().strip('"').strip("'")
+    except Exception:
+        pass
+
+    # 2. Fall back to local .env
     return os.getenv(name, "").strip().strip('"').strip("'")
+
 
 
 GROQ_API_KEY = get_env_value("GROQ_API_KEY")
