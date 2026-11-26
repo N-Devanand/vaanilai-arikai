@@ -1,8 +1,10 @@
+
 .env
+vaanilai_memory.db
+*.db
+*.sqlite3
 .venv/
 venv/
 __pycache__/
 *.pyc
-*.db
-*.sqlite3
 .streamlit/secrets.toml
